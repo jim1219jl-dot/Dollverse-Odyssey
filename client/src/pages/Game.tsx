@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import StartMenu from '@/components/game/StartMenu';
 import Intro from '@/components/game/Intro';
 import WorldMap from '@/components/game/WorldMap';
-import Exploration from '@/components/game/Exploration';
+import GridExploration from '@/components/game/GridExploration';
 import Battle from '@/components/game/Battle';
 import CharacterScreen from '@/components/game/CharacterScreen';
 import QuestLog from '@/components/game/QuestLog';
@@ -53,7 +53,7 @@ export default function Game() {
             {view === 'start' && <StartMenu key="start" />}
             {view === 'intro' && <Intro key="intro" />}
             {view === 'map' && <WorldMap key="map" />}
-            {view === 'exploration' && <Exploration key="explore" />}
+            {view === 'exploration' && <GridExploration key="explore" />}
             {view === 'battle' && <Battle key="battle" />}
             {view === 'character' && <CharacterScreen key="char" />}
           </AnimatePresence>

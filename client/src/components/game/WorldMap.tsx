@@ -7,9 +7,11 @@ import { MapPin, Skull, Heart, Home } from 'lucide-react';
 export default function WorldMap() {
   const setCurrentRealm = useGameStore((state) => state.setCurrentRealm);
   const setView = useGameStore((state) => state.setView);
+  const generateWorld = useGameStore((state) => state.generateWorld);
 
   const handleTravel = (realm: RealmId) => {
     setCurrentRealm(realm);
+    generateWorld(realm);
     setView('exploration');
   };
 

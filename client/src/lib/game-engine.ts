@@ -63,6 +63,21 @@ export interface Quest {
 
 export type ViewState = 'start' | 'intro' | 'map' | 'exploration' | 'battle' | 'character' | 'gameover';
 
+export type TileType = 'grass' | 'flowers' | 'trees' | 'water' | 'rock' | 'tomb' | 'clouds' | 'slime' | 'porcelain' | 'shadow' | 'shelf' | 'dust';
+
+export interface Tile {
+  type: TileType;
+  hasEnemy: boolean;
+  hasItem: boolean;
+  visited: boolean;
+}
+
+export interface WorldMap {
+  width: number;
+  height: number;
+  tiles: Tile[][];
+}
+
 interface GameState {
   view: ViewState;
   setView: (view: ViewState) => void;
@@ -73,6 +88,13 @@ interface GameState {
   
   currentRealm: RealmId;
   setCurrentRealm: (realm: RealmId) => void;
+  
+  // Exploration State
+  playerX: number;
+  playerY: number;
+  world: WorldMap | null;
+  movePlayer: (x: number, y: number) => void;
+  generateWorld: (realm: RealmId) => void;
   
   // Battle State
   activeBattle: {
@@ -167,6 +189,47 @@ const initialQuests: Quest[] = [
   }
 ];
 
+// World Generator
+const generateRealmWorld = (realm: RealmId): WorldMap => {
+  const width = 16;
+  const height = 12;
+  const tiles: Tile[][] = [];
+
+  for (let y = 0; y < height; y++) {
+    tiles[y] = [];
+    for (let x = 0; x < width; x++) {
+      const roll = Math.random();
+      let type: TileType;
+
+      if (realm === 'cute') {
+        if (roll > 0.85) type = 'flowers';
+        else if (roll > 0.7) type = 'water';
+        else if (roll > 0.6) type = 'clouds';
+        else type = 'grass';
+      } else if (realm === 'horror') {
+        if (roll > 0.85) type = 'tomb';
+        else if (roll > 0.7) type = 'shadow';
+        else if (roll > 0.6) type = 'porcelain';
+        else type = 'rock';
+      } else {
+        // hub
+        if (roll > 0.8) type = 'shelf';
+        else if (roll > 0.6) type = 'dust';
+        else type = 'rock';
+      }
+
+      tiles[y][x] = {
+        type,
+        hasEnemy: Math.random() > 0.85,
+        hasItem: Math.random() > 0.9,
+        visited: false
+      };
+    }
+  }
+
+  return { width, height, tiles };
+};
+
 export const useGameStore = create<GameState>((set, get) => ({
   view: 'start',
   setView: (view) => set({ view }),
@@ -180,14 +243,41 @@ export const useGameStore = create<GameState>((set, get) => ({
   currentRealm: 'hub',
   setCurrentRealm: (realm) => set({ currentRealm: realm }),
   
+  playerX: 8,
+  playerY: 6,
+  world: null,
+  
+  generateWorld: (realm) => set({ world: generateRealmWorld(realm), playerX: 8, playerY: 6 }),
+  
+  movePlayer: (x, y) => {
+    set((state) => {
+      if (!state.world) return state;
+      
+      // Clamp to world bounds
+      const newX = Math.max(0, Math.min(x, state.world.width - 1));
+      const newY = Math.max(0, Math.min(y, state.world.height - 1));
+      
+      // Mark as visited
+      if (state.world.tiles[newY] && state.world.tiles[newY][newX]) {
+        state.world.tiles[newY][newX].visited = true;
+      }
+      
+      return { playerX: newX, playerY: newY };
+    });
+  },
+  
   activeBattle: null,
   
   startNewGame: () => {
+    const initialWorld = generateRealmWorld('hub');
     set({
       view: 'intro',
       party: generateInitialParty(),
       quests: initialQuests,
       currentRealm: 'hub',
+      world: initialWorld,
+      playerX: 8,
+      playerY: 6,
       inventory: [
         { id: 'thread', name: 'Magic Thread', description: 'Restores 50 HP', type: 'consumable' },
         { id: 'glue', name: 'Spirit Glue', description: 'Restores 30 SP', type: 'consumable' }
