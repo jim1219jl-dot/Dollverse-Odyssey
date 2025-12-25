@@ -186,7 +186,16 @@ export default function GridExploration() {
                 justifyContent: 'center'
               }}
             >
-              🪆
+              <div className="relative">
+                {useGameStore.getState().party[0]?.portrait || '🪆'}
+                {/* Visual Overlays for Dress-Up choices */}
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-xl pointer-events-none">
+                  {useGameStore.getState().party[0]?.hat !== 'None' && useGameStore.getState().party[0]?.hat?.split(' ')[0]}
+                </div>
+                <div className="absolute top-1/2 -right-2 -translate-y-1/2 text-xl pointer-events-none">
+                  {useGameStore.getState().party[0]?.accessory !== 'None' && useGameStore.getState().party[0]?.accessory?.split(' ')[0]}
+                </div>
+              </div>
             </motion.div>
           </div>
 

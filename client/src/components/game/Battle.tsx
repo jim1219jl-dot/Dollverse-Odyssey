@@ -124,6 +124,16 @@ export default function Battle() {
             >
               <div className={`w-24 h-24 ${doll.color} rounded-full border-4 border-white shadow-xl flex items-center justify-center text-4xl relative z-10`}>
                 {doll.portrait}
+                {/* Visual Overlays for Dress-Up choices in Battle */}
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-3xl pointer-events-none">
+                  {doll.hat !== 'None' && doll.hat?.split(' ')[0]}
+                </div>
+                <div className="absolute top-1/2 -right-4 -translate-y-1/2 text-3xl pointer-events-none">
+                  {doll.accessory !== 'None' && doll.accessory?.split(' ')[0]}
+                </div>
+                <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-3xl pointer-events-none">
+                  {doll.outfit !== 'None' && doll.outfit?.split(' ')[0]}
+                </div>
               </div>
               {/* Stats Bar */}
               <div className="absolute -bottom-8 left-0 w-32 bg-black/80 p-2 rounded border border-white/20 text-xs text-white">

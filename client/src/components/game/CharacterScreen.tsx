@@ -25,8 +25,15 @@ export default function CharacterScreen() {
         {party.map(doll => (
           <div key={doll.id} className="bg-card border border-border p-6 rounded-xl flex flex-col gap-4">
             <div className="flex items-center gap-4">
-              <div className={`w-16 h-16 ${doll.color} rounded-full flex items-center justify-center text-3xl border-2 border-white/20`}>
+              <div className={`w-16 h-16 ${doll.color} rounded-full flex items-center justify-center text-3xl border-2 border-white/20 relative`}>
                 {doll.portrait}
+                {/* Visual Overlays for Dress-Up choices in Collection */}
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-xl pointer-events-none">
+                  {doll.hat !== 'None' && doll.hat?.split(' ')[0]}
+                </div>
+                <div className="absolute top-1/2 -right-2 -translate-y-1/2 text-xl pointer-events-none">
+                  {doll.accessory !== 'None' && doll.accessory?.split(' ')[0]}
+                </div>
               </div>
               <div>
                 <h3 className="text-xl font-cute font-bold">{doll.name}</h3>
