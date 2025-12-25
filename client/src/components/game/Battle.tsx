@@ -195,9 +195,9 @@ export default function Battle() {
       </div>
 
       {/* Battle Log */}
-      <div className="h-32 bg-black/80 border-t-4 border-double border-white/20 p-4 overflow-hidden font-mono text-sm text-green-400">
+      <div className="h-32 bg-[#2a2420] border-t-4 border-double border-amber-900/50 p-4 overflow-hidden font-elegant text-sm text-amber-100 italic">
         {battleLog.map((line, i) => (
-          <div key={i} className="mb-1">{`> ${line}`}</div>
+          <div key={i} className="mb-1">{`— ${line}`}</div>
         ))}
       </div>
     </div>

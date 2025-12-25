@@ -14,7 +14,7 @@ export default function StartMenu() {
     >
       <div className="space-y-4">
         <h1 className="text-7xl md:text-9xl font-display text-primary drop-shadow-[0_0_15px_rgba(255,20,147,0.5)] animate-pulse">
-          Dollverse
+          Fairytale Dollverse
         </h1>
         <h2 className="text-2xl md:text-3xl font-elegant text-muted-foreground italic tracking-widest">
           Threads of Fate
@@ -47,8 +47,23 @@ export default function StartMenu() {
           onClick={startNewGame}
           className="group relative px-8 py-3 bg-card border border-primary/30 hover:border-primary text-xl font-cute rounded-full transition-all hover:scale-105 hover:bg-primary/10 hover:shadow-[0_0_20px_rgba(255,20,147,0.3)]"
         >
-          <span className="relative z-10 group-hover:text-primary transition-colors">Awaken the Trio</span>
+          <span className="relative z-10 group-hover:text-primary transition-colors">Start Game</span>
         </button>
+
+        <div className="flex gap-4 justify-center">
+          <button 
+            className="px-6 py-2 bg-transparent text-muted-foreground font-cute border border-white/10 rounded-full hover:text-white transition-colors cursor-not-allowed opacity-50 text-sm"
+            disabled
+          >
+            Continue
+          </button>
+          <button 
+            className="px-6 py-2 bg-transparent text-muted-foreground font-cute border border-white/10 rounded-full hover:text-white transition-colors cursor-not-allowed opacity-50 text-sm"
+            disabled
+          >
+            Lore
+          </button>
+        </div>
       </div>
 
       <div className="absolute bottom-8 text-xs text-muted-foreground font-mono opacity-50">

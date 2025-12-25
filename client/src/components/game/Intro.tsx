@@ -3,12 +3,13 @@ import { useGameStore } from '@/lib/game-engine';
 import { motion } from 'framer-motion';
 
 const INTRO_LINES = [
-  "They say we were loved once...",
-  "Held tight in warm arms, whispered to in the dark.",
-  "But the children grew up. The attic door closed.",
-  "Now, the dust has settled, and something else has woken up.",
-  "Something... hungry.",
-  "Wake up, little ones. We have work to do."
+  "In a world of porcelain dreams and velvet nightmares...",
+  "The Fairytale Dollverse was once a place of perfect play.",
+  "But the Great Forgetting left it fractured.",
+  "Realms of sugar-sweet lies and shadow-filled nurseries drift apart.",
+  "You are the memory-bearers, dolls with scars and secrets.",
+  "Stitch your destiny. Reclaim the fractured heart.",
+  "Wake up. Your fairytale is just beginning."
 ];
 
 export default function Intro() {
