@@ -32,11 +32,13 @@ args = "Start application"
 [[workflows.workflow]]
 name = "Start application"
 author = "agent"
-mode = "parallel"
+mode = "sequential"
 
 [[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Start application"
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
 
 [agent]
 mockupState = "MOCKUP"
