@@ -21,19 +21,33 @@ export default function StartMenu() {
         </h2>
       </div>
 
-      <div className="flex flex-col gap-4 mt-8">
+      <div className="flex flex-col gap-6 mt-8 w-full max-w-4xl px-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div className="bg-black/40 border border-amber-700/30 p-4 rounded-xl text-center backdrop-blur-sm">
+            <div className="text-4xl mb-2">🧸</div>
+            <h3 className="font-cute text-amber-500 font-bold">Stitch</h3>
+            <p className="text-xs text-muted-foreground italic">Patchwork Tank</p>
+            <p className="text-[10px] text-amber-200/60 mt-2">A sturdy guardian made of old scraps. Protects others with heavy stuffing.</p>
+          </div>
+          <div className="bg-black/40 border border-slate-400/30 p-4 rounded-xl text-center backdrop-blur-sm">
+            <div className="text-4xl mb-2">🎭</div>
+            <h3 className="font-cute text-slate-300 font-bold">Lady Crackle</h3>
+            <p className="text-xs text-muted-foreground italic">Glass Cannon</p>
+            <p className="text-[10px] text-slate-200/60 mt-2">Beautiful but fragile porcelain. Her screams shatter the silence.</p>
+          </div>
+          <div className="bg-black/40 border border-red-700/30 p-4 rounded-xl text-center backdrop-blur-sm">
+            <div className="text-4xl mb-2">🧶</div>
+            <h3 className="font-cute text-red-500 font-bold">Buttons</h3>
+            <p className="text-xs text-muted-foreground italic">Rogue</p>
+            <p className="text-[10px] text-red-200/60 mt-2">Quick and nimble rag doll. Uses magic thread to tangle her enemies.</p>
+          </div>
+        </div>
+
         <button 
           onClick={startNewGame}
           className="group relative px-8 py-3 bg-card border border-primary/30 hover:border-primary text-xl font-cute rounded-full transition-all hover:scale-105 hover:bg-primary/10 hover:shadow-[0_0_20px_rgba(255,20,147,0.3)]"
         >
-          <span className="relative z-10 group-hover:text-primary transition-colors">Stitch A New Story</span>
-        </button>
-        
-        <button 
-          className="px-8 py-3 bg-transparent text-muted-foreground font-cute hover:text-foreground transition-colors opacity-50 cursor-not-allowed"
-          disabled
-        >
-          Continue Thread (Locked)
+          <span className="relative z-10 group-hover:text-primary transition-colors">Awaken the Trio</span>
         </button>
       </div>
 
