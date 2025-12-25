@@ -38,6 +38,9 @@ export interface Doll {
   skills: string[]; // Skill IDs
   portrait: string; // URL or CSS class
   color: string;
+  hat?: string;
+  accessory?: string;
+  outfit?: string;
 }
 
 export interface Enemy {
@@ -61,7 +64,7 @@ export interface Quest {
   type: 'main' | 'side';
 }
 
-export type ViewState = 'start' | 'intro' | 'map' | 'exploration' | 'battle' | 'character' | 'gameover';
+export type ViewState = 'start' | 'intro' | 'map' | 'exploration' | 'battle' | 'character' | 'dressup' | 'gameover';
 
 export type TileType = 'grass' | 'flowers' | 'trees' | 'water' | 'rock' | 'tomb' | 'clouds' | 'slime' | 'porcelain' | 'shadow' | 'shelf' | 'dust';
 
@@ -88,6 +91,9 @@ interface GameState {
   
   currentRealm: RealmId;
   setCurrentRealm: (realm: RealmId) => void;
+  
+  // Customization
+  customizeDoll: (dollId: string, updates: Partial<Pick<Doll, 'hat' | 'accessory' | 'outfit'>>) => void;
   
   // Exploration State
   playerX: number;
@@ -132,7 +138,10 @@ const generateInitialParty = (): Doll[] => [
     spd: 5,
     skills: ['bash', 'mend'],
     portrait: '🧸',
-    color: 'bg-amber-700'
+    color: 'bg-amber-700',
+    hat: 'None',
+    accessory: 'None',
+    outfit: 'None'
   },
   {
     id: 'porcelain',
@@ -150,7 +159,10 @@ const generateInitialParty = (): Doll[] => [
     spd: 12,
     skills: ['shard_blast', 'shriek'],
     portrait: '🎭',
-    color: 'bg-slate-200'
+    color: 'bg-slate-200',
+    hat: 'None',
+    accessory: 'None',
+    outfit: 'None'
   },
   {
     id: 'raggedy',
@@ -168,7 +180,10 @@ const generateInitialParty = (): Doll[] => [
     spd: 15,
     skills: ['needle_poke', 'tangle'],
     portrait: '🧶',
-    color: 'bg-red-400'
+    color: 'bg-red-400',
+    hat: 'None',
+    accessory: 'None',
+    outfit: 'None'
   }
 ];
 
@@ -247,6 +262,10 @@ export const useGameStore = create<GameState>((set, get) => ({
   playerY: 6,
   world: null,
   
+  customizeDoll: (dollId, updates) => set((state) => ({
+    party: state.party.map(p => p.id === dollId ? { ...p, ...updates } : p)
+  })),
+
   generateWorld: (realm) => set({ world: generateRealmWorld(realm), playerX: 8, playerY: 6 }),
   
   movePlayer: (x, y) => {

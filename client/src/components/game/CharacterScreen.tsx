@@ -10,7 +10,15 @@ export default function CharacterScreen() {
     <div className="w-full h-full bg-slate-900/90 text-white p-8 overflow-y-auto">
       <div className="flex justify-between items-center mb-8">
         <h2 className="text-3xl font-display text-primary">Doll Collection</h2>
-        <button onClick={() => setView('map')} className="text-muted-foreground hover:text-white">Close</button>
+        <div className="flex gap-4">
+          <button 
+            onClick={() => setView('dressup')} 
+            className="bg-primary/20 hover:bg-primary/40 text-primary-foreground border border-primary/50 px-4 py-2 rounded-lg font-cute transition-colors"
+          >
+            Dress Up
+          </button>
+          <button onClick={() => setView('map')} className="text-muted-foreground hover:text-white">Close</button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

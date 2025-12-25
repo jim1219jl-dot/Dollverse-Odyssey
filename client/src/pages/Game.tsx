@@ -9,6 +9,7 @@ import WorldMap from '@/components/game/WorldMap';
 import GridExploration from '@/components/game/GridExploration';
 import Battle from '@/components/game/Battle';
 import CharacterScreen from '@/components/game/CharacterScreen';
+import DressUp from '@/components/game/DressUp';
 import QuestLog from '@/components/game/QuestLog';
 
 // Assets
@@ -56,6 +57,7 @@ export default function Game() {
             {view === 'exploration' && <GridExploration key="explore" />}
             {view === 'battle' && <Battle key="battle" />}
             {view === 'character' && <CharacterScreen key="char" />}
+            {view === 'dressup' && <DressUp key="dressup" />}
           </AnimatePresence>
 
           {/* Persistent UI Overlays (only visible in game) */}
